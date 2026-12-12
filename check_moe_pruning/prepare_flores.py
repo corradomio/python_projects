@@ -12,7 +12,7 @@ import pathlib
 
 from datasets import load_dataset
 
-from .common import DATA_DIR, DEFAULT_LANGS, split_csv
+from common import DATA_DIR, DEFAULT_LANGS, split_csv
 
 DATASET = "openlanguagedata/flores_plus"
 

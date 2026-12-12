@@ -1,0 +1,25 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+    "mcp": {
+        "memory": {
+            "type": "local",
+            "command": [
+                "npx",
+                "-y",
+                "@modelcontextprotocol/server-memory"
+            ]
+        },
+        "python": {
+            "type": "local",
+            "enables": true,
+            "command": [
+                "uvx", 
+                "--python", 
+                "3.12", 
+                "--with", 
+                "mcp<2", 
+                "mcp-python-interpreter"
+            ]
+        }
+  }
+}

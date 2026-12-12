@@ -16,7 +16,7 @@ import json
 import pathlib
 import random
 
-from .common import (
+from common import (
     DATA_DIR,
     DEFAULT_MODEL,
     load_model,

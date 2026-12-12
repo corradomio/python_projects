@@ -12,7 +12,9 @@ import torch
 import torch.nn.functional as F
 from torch import nn
 
-DEFAULT_MODEL = "allenai/OLMoE-1B-7B-0924"
+# DEFAULT_MODEL = "allenai/OLMoE-1B-7B-0924"
+DEFAULT_MODEL = "arcee-ai/Trinity-Mini"
+
 DEFAULT_LANGS = [
     "eng_Latn", "ita_Latn", "spa_Latn", "por_Latn", "fra_Latn", "deu_Latn",
     "rus_Cyrl", "ukr_Cyrl", "cmn_Hans", "arb_Arab", "hin_Deva", "swh_Latn", "yor_Latn",
@@ -56,6 +58,15 @@ def load_model(model_name: str, device: str = "cuda", dtype: str = "bfloat16"):
     ).eval()
     return model, tok
 
+def unload_model(model: nn.Module):
+    import torch
+    import gc
+    model.to(device="cpu")
+    del model
+    torch.cuda.empty_cache()
+    gc.collect()
+    return None
+
 
 def find_routers(model: nn.Module) -> list[nn.Module]:
     """The per-layer router modules, in layer order.
@@ -64,6 +75,8 @@ def find_routers(model: nn.Module) -> list[nn.Module]:
     `*TopKRouter` module returning (router_logits, top_k_scores, top_k_indices).
     """
     routers = [m for _, m in model.named_modules() if type(m).__name__.endswith("TopKRouter")]
+    if not routers:
+        routers = [m for _, m in model.named_modules() if type(m).__name__.endswith("TopkRouter")]
     if not routers:
         names = sorted({type(m).__name__ for m in model.modules() if "router" in type(m).__name__.lower()
                         or "gate" in type(m).__name__.lower()})

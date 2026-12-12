@@ -14,7 +14,7 @@ import pathlib
 
 import torch
 
-from .common import (
+from common import (
     DATA_DIR,
     DEFAULT_LANGS,
     DEFAULT_MODEL,

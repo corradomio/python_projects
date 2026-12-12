@@ -17,7 +17,7 @@ import pathlib
 
 import torch
 
-from .common import DATA_DIR, DEFAULT_MODEL, model_tag
+from common import DATA_DIR, DEFAULT_MODEL, model_tag
 
 EPS = 1e-12
 

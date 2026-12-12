@@ -23,8 +23,8 @@ import random
 import lm_eval
 from lm_eval.models.huggingface import HFLM
 
-from .ablate import random_like
-from .common import (
+from ablate import random_like
+from common import (
     DATA_DIR,
     DEFAULT_MODEL,
     load_model,

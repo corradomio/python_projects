@@ -37,6 +37,7 @@ check_llm_*
 .mvn
 .venv
 .env
+.conda
 
 *Copy*
 Hands*

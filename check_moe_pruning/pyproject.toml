@@ -14,15 +14,15 @@ dependencies = [
     "huggingface_hub",
     "transformers>=5.26.0",
     "accelerate>=1.16.0",
-    "lm-eval>=0.4.13",
+    "lm-eval>=0.4.13"
 ]
 
-[project.scripts]
-check-moe-pruning = "check_moe_pruning:main"
+#[project.scripts]
+#check-moe-pruning = "check_moe_pruning:main"
 
-[build-system]
-requires = ["uv_build>=0.13.8,<0.14.0"]
-build-backend = "uv_build"
+#[build-system]
+#requires = ["uv_build>=0.13.8,<0.14.0"]
+#build-backend = "uv_build"
 
 [[tool.uv.index]]
 name = "pytorch-cu126"
